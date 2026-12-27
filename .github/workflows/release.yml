@@ -1,0 +1,73 @@
+name: Build release zip
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SLUG: tangnest-theme
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - name: Check out the release tag
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name }}
+
+      - name: Check that the tag matches the theme version
+        run: |
+          TAG_VERSION="${TAG#v}"
+          HEADER_VERSION=$(grep -m1 -E '^[[:space:]*]*Version:' style.css | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+          CONST_VERSION=$(grep -m1 "define( 'TNT_VERSION'" functions.php | sed -E "s/.*'TNT_VERSION', *'([^']+)'.*/\1/")
+          echo "Tag: $TAG_VERSION  style.css: $HEADER_VERSION  TNT_VERSION: $CONST_VERSION"
+          if [ -z "$TAG_VERSION" ] || [ "$TAG_VERSION" != "$HEADER_VERSION" ] || [ "$TAG_VERSION" != "$CONST_VERSION" ]; then
+            echo "::error::Tag $TAG does not match Version in style.css and TNT_VERSION."
+            exit 1
+          fi
+
+      - name: Copy the theme into its folder
+        run: |
+          BUILD="$RUNNER_TEMP/build"
+          mkdir -p "$BUILD/$SLUG"
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='node_modules' \
+            --exclude='tests' \
+            --exclude='briefs' \
+            --exclude='*.md' \
+            --exclude='*.html' \
+            --exclude='.gitignore' \
+            --exclude='.gitkeep' \
+            ./ "$BUILD/$SLUG/"
+          echo "BUILD=$BUILD" >> "$GITHUB_ENV"
+
+      - name: Create the zip
+        run: |
+          cd "$BUILD"
+          zip -r -q "$SLUG.zip" "$SLUG"
+          unzip -l "$SLUG.zip"
+
+      - name: Check the zip
+        run: |
+          unzip -Z1 "$BUILD/$SLUG.zip" > "$BUILD/list.txt"
+          for FILE in style.css functions.php; do
+            if ! grep -qx "$SLUG/$FILE" "$BUILD/list.txt"; then
+              echo "::error::$SLUG/$FILE is missing from the zip."
+              exit 1
+            fi
+          done
+          if grep -qv "^$SLUG/" "$BUILD/list.txt"; then
+            echo "::error::The zip has files outside $SLUG/."
+            exit 1
+          fi
+
+      - name: Attach the zip to the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "$TAG" "$BUILD/$SLUG.zip" --clobber --repo "$GITHUB_REPOSITORY"

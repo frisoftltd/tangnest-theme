@@ -1,0 +1,29 @@
+/* Same values as theme.json. tests/TokensTest.php fails when they differ. */
+:root {
+	--tn-navy: #132241;
+	--tn-turquoise: #06d5d9;
+	--tn-teal: #0b6f7c;
+	--tn-yellow: #ffd166;
+	--tn-text: #20364f;
+	--tn-muted: #52677d;
+	--tn-line: #d5e4eb;
+	--tn-background: #eef6fb;
+	--tn-white: #ffffff;
+
+	--tn-font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+	--tn-size-small: 0.875rem;
+	--tn-size-medium: 1.0625rem;
+	--tn-size-large: 1.5rem;
+	--tn-size-x-large: 2.25rem;
+
+	--tn-space-10: 0.5rem;
+	--tn-space-20: 1rem;
+	--tn-space-30: 1.5rem;
+	--tn-space-40: 2rem;
+	--tn-space-50: 3rem;
+	--tn-space-60: 5rem;
+
+	--tn-content-size: 760px;
+	--tn-wide-size: 1200px;
+}

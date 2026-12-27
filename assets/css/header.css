@@ -1,0 +1,279 @@
+/*
+ * Site header. Not sticky on purpose: Thinking Quest fixes its lesson menu under the admin bar.
+ * The open phone menu stays in the page flow, because Tutor counts any fixed or absolute row
+ * in this header as a sticky header.
+ */
+.site-header {
+	position: relative;
+	z-index: 100;
+	border-bottom: 1px solid var(--tn-line);
+	background: var(--tn-white);
+	color: var(--tn-navy);
+	font-family: var(--tn-font-body);
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+.site-header *,
+.site-header *::before,
+.site-header *::after {
+	box-sizing: border-box;
+}
+
+.site-header .tn-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--tn-space-10) var(--tn-space-20);
+	max-width: calc(var(--tn-wide-size) + 2 * var(--tn-space-20));
+	margin: 0 auto;
+	padding: var(--tn-space-10) var(--tn-space-20);
+}
+
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+	outline: 3px solid var(--tn-teal);
+	outline-offset: 2px;
+}
+
+/* Logo or site name */
+.site-header .tn-brand {
+	flex: 0 1 auto;
+	min-width: 0;
+	max-width: calc(100% - 130px);
+}
+
+.site-header .custom-logo-link {
+	display: block;
+}
+
+.site-header .custom-logo {
+	display: block;
+	width: auto;
+	max-width: 100%;
+	max-height: 48px;
+	object-fit: contain;
+}
+
+.site-header .tn-brand__name {
+	display: block;
+	padding: var(--tn-space-10) 0;
+	color: var(--tn-navy);
+	font-size: 1.25rem;
+	font-weight: 800;
+	line-height: 1.2;
+	overflow-wrap: anywhere;
+	text-decoration: none;
+}
+
+/* Menu button */
+.site-header .tn-menu-toggle {
+	display: none;
+	align-items: center;
+	gap: var(--tn-space-10);
+	min-height: 44px;
+	margin: 0;
+	padding: 0 var(--tn-space-20);
+	border: 2px solid var(--tn-navy);
+	border-radius: 10px;
+	background: var(--tn-white);
+	color: var(--tn-navy);
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.site-header .tn-menu-toggle__icon {
+	width: 18px;
+	height: 12px;
+	border-block: 2px solid currentColor;
+	background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+
+.site-header .tn-menu-toggle[aria-expanded="true"] {
+	background: var(--tn-navy);
+	color: var(--tn-white);
+}
+
+/* Menu and buttons */
+.site-header .tn-panel {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--tn-space-10) var(--tn-space-30);
+}
+
+.site-header .tn-menu,
+.site-header .tn-menu .sub-menu {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.site-header .tn-menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 var(--tn-space-10);
+}
+
+.site-header .tn-menu li {
+	position: relative;
+	margin: 0;
+}
+
+.site-header .tn-menu a {
+	display: flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 var(--tn-space-10);
+	border-radius: 8px;
+	color: var(--tn-navy);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.site-header .tn-menu a:hover {
+	color: var(--tn-teal);
+	text-decoration: underline;
+}
+
+.site-header .tn-menu .current-menu-item > a {
+	color: var(--tn-teal);
+	box-shadow: inset 0 -3px 0 var(--tn-turquoise);
+}
+
+.site-header .tn-submenu-toggle {
+	display: none;
+}
+
+.site-header .tn-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--tn-space-10);
+}
+
+.site-header .tn-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 0 1.125rem;
+	border: 2px solid var(--tn-navy);
+	border-radius: 10px;
+	color: var(--tn-navy);
+	font-weight: 700;
+	text-align: center;
+	text-decoration: none;
+}
+
+.site-header .tn-btn--accent {
+	border-color: var(--tn-turquoise);
+	background: var(--tn-turquoise);
+}
+
+.site-header .tn-btn:hover {
+	border-color: var(--tn-navy);
+	background: var(--tn-navy);
+	color: var(--tn-white);
+}
+
+@media (min-width: 1024px) {
+	.site-header .tn-panel {
+		flex: 1;
+	}
+
+	.site-header .tn-brand {
+		max-width: 320px;
+	}
+
+	.site-header .menu-item-has-children {
+		display: flex;
+		align-items: center;
+	}
+
+	.site-header .tn-submenu-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 28px;
+		height: 44px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 8px;
+		background: none;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	.site-header .tn-submenu-toggle::before {
+		width: 7px;
+		height: 7px;
+		border: solid currentColor;
+		border-width: 0 2px 2px 0;
+		content: "";
+		transform: translateY(-2px) rotate(45deg);
+	}
+
+	.site-header .tn-menu .sub-menu {
+		display: none;
+		position: absolute;
+		top: 100%;
+		left: 0;
+		z-index: 1;
+		min-width: 220px;
+		padding: var(--tn-space-10);
+		border: 1px solid var(--tn-line);
+		border-radius: 10px;
+		background: var(--tn-white);
+	}
+
+	.site-header .menu-item-has-children:hover:not(.is-dismissed) > .sub-menu,
+	.site-header .menu-item-has-children.is-open > .sub-menu,
+	html:not(.tn-js) .site-header .menu-item-has-children:focus-within > .sub-menu {
+		display: block;
+	}
+}
+
+@media (max-width: 1023.98px) {
+	.tn-js .site-header .tn-menu-toggle {
+		display: inline-flex;
+	}
+
+	.site-header .tn-panel {
+		display: block;
+		flex: 0 0 100%;
+		padding: var(--tn-space-10) 0 var(--tn-space-20);
+		border-top: 1px solid var(--tn-line);
+	}
+
+	.tn-js .site-header .tn-panel {
+		display: none;
+	}
+
+	.tn-js .site-header .tn-panel.is-open {
+		display: block;
+	}
+
+	.site-header .tn-nav + .tn-actions {
+		margin-top: var(--tn-space-10);
+	}
+
+	.site-header .tn-menu .current-menu-item > a {
+		box-shadow: inset 3px 0 0 var(--tn-turquoise);
+	}
+
+	.site-header .tn-menu {
+		flex-direction: column;
+	}
+
+	.site-header .tn-menu .sub-menu {
+		padding-left: var(--tn-space-20);
+	}
+
+	.site-header .tn-btn {
+		flex: 1 1 140px;
+	}
+}
