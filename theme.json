@@ -15,7 +15,11 @@
 				{ "slug": "muted", "name": "Muted", "color": "#52677d" },
 				{ "slug": "line", "name": "Line", "color": "#d5e4eb" },
 				{ "slug": "mist", "name": "Background", "color": "#eef6fb" },
-				{ "slug": "white", "name": "White", "color": "#ffffff" }
+				{ "slug": "white", "name": "White", "color": "#ffffff" },
+				{ "slug": "yellow-hover", "name": "Yellow, pointer over", "color": "#ffe3a0" },
+				{ "slug": "yellow-edge", "name": "Yellow, edge", "color": "#c88311" },
+				{ "slug": "turquoise-hover", "name": "Turquoise, pointer over", "color": "#55eeeb" },
+				{ "slug": "light", "name": "Light text on navy", "color": "#e2effe" }
 			]
 		},
 		"typography": {

@@ -29,6 +29,13 @@ final class Assets {
 			wp_enqueue_style( 'tn-tutor', $css . 'tutor.css', array( 'tn-tokens' ), TNT_VERSION );
 		}
 
+		// Loaded here when the page has our sections, so that they never show without their styles.
+		wp_register_style( 'tn-sections', $css . 'sections.css', array( 'tn-tokens' ), TNT_VERSION );
+		if ( is_singular() && false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'tn-section' ) ) {
+			wp_enqueue_style( 'tn-sections' );
+		}
+		wp_register_script( 'tn-challenge', TNT_URI . '/assets/js/challenge.js', array(), TNT_VERSION, true );
+
 		wp_enqueue_script( 'tn-navigation', TNT_URI . '/assets/js/navigation.js', array(), TNT_VERSION, true );
 		wp_localize_script(
 			'tn-navigation',

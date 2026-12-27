@@ -1,6 +1,6 @@
 <?php
 /**
- * Customizer: text and address of the header button.
+ * Customizer: header button, contact details and social pages.
  *
  * @package Tangnest\Theme
  */
@@ -50,8 +50,49 @@ final class Customizer {
 				'section'     => 'tnt_header',
 				'type'        => 'url',
 				'label'       => __( 'Button address', 'tangnest-theme' ),
-				'description' => __( 'The button is shown only when an address is set.', 'tangnest-theme' ),
+				'description' => __( 'Used by every Enroll Now button. The buttons are shown only when an address is set.', 'tangnest-theme' ),
 			)
 		);
+
+		$customizer->add_section(
+			'tnt_contact',
+			array(
+				'title'       => __( 'Tangnest', 'tangnest-theme' ),
+				'description' => __( 'Shown in the footer. An empty field shows nothing.', 'tangnest-theme' ),
+				'priority'    => 31,
+			)
+		);
+
+		$labels = array(
+			'phone'    => __( 'Phone', 'tangnest-theme' ),
+			'whatsapp' => __( 'WhatsApp number, with country code', 'tangnest-theme' ),
+			'email'    => __( 'Email', 'tangnest-theme' ),
+			'place'    => __( 'Place', 'tangnest-theme' ),
+		) + Contact::SOCIAL;
+
+		foreach ( $labels as $field => $label ) {
+			$type     = isset( Contact::SOCIAL[ $field ] ) ? 'url' : ( 'email' === $field ? 'email' : 'text' );
+			$sanitize = array(
+				'url'   => 'esc_url_raw',
+				'email' => 'sanitize_email',
+				'text'  => 'sanitize_text_field',
+			);
+
+			$customizer->add_setting(
+				'tnt_' . $field,
+				array(
+					'default'           => Contact::DEFAULTS[ $field ],
+					'sanitize_callback' => $sanitize[ $type ],
+				)
+			);
+			$customizer->add_control(
+				'tnt_' . $field,
+				array(
+					'section' => 'tnt_contact',
+					'type'    => $type,
+					'label'   => $label,
+				)
+			);
+		}
 	}
 }

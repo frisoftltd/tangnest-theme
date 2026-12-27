@@ -19,6 +19,8 @@ body:not(.tq-chapter-lesson):not(.tq-ws) {
 	top: 0;
 	left: var(--tn-space-10);
 	z-index: 100200;
+	box-sizing: border-box;
+	min-height: 44px;
 	padding: var(--tn-space-10) var(--tn-space-20);
 	border-radius: 0 0 8px 8px;
 	background: var(--tn-navy);

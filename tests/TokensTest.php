@@ -50,7 +50,8 @@ foreach ( $files as $file ) {
 		$bad[] = $path;
 	}
 	if ( '.css' === substr( $path, -4 ) && preg_match_all( '/var\(\s*--tn-([a-z0-9-]+)/', $text, $used ) ) {
-		$bad = array_merge( $bad, array_diff( $used[1], array_keys( $tokens ) ) );
+		preg_match_all( '/--tn-([a-z0-9-]+):/', $text, $local );
+		$bad = array_merge( $bad, array_diff( $used[1], array_keys( $tokens ), $local[1] ) );
 	}
 }
 T::check( 'no other file has a colour or font, and every variable exists ' . implode( ' ', $bad ), ! $bad );
@@ -63,7 +64,7 @@ function luminance( $hex ) {
 	}
 	return $sum;
 }
-$pairs = array( 'white navy', 'white teal', 'navy white', 'navy turquoise', 'navy background', 'text background', 'text white', 'muted background', 'teal white', 'teal background' );
+$pairs = array( 'white navy', 'white teal', 'navy white', 'navy turquoise', 'navy background', 'text background', 'text white', 'muted background', 'teal white', 'teal background', 'light navy', 'turquoise navy', 'yellow navy', 'navy yellow', 'navy yellow-hover', 'navy turquoise-hover' );
 foreach ( $pairs as $pair ) {
 	list( $fg, $bg ) = explode( ' ', $pair );
 	$a     = luminance( $tokens[ $fg ] );
@@ -71,6 +72,32 @@ foreach ( $pairs as $pair ) {
 	$ratio = ( max( $a, $b ) + 0.05 ) / ( min( $a, $b ) + 0.05 );
 	T::check( sprintf( 'contrast %s on %s: %.1f (at least 4.5)', $fg, $bg, $ratio ), $ratio >= 4.5 );
 }
+
+/* Selectors: only our own classes, so that plugin pages never change. */
+$bad = array();
+foreach ( glob( TN_THEME . '/assets/css/*.css' ) as $file ) {
+	$name = basename( $file );
+	if ( 'tokens.css' === $name ) {
+		continue;
+	}
+	$css = preg_replace( array( '#/\*.*?\*/#s', '/@media[^{]+\{/' ), '', file_get_contents( $file ) );
+	preg_match_all( '/([^{}]+)\{[^{}]*\}/', $css, $rules );
+	foreach ( $rules[1] as $list ) {
+		// Commas inside brackets do not separate selectors.
+		foreach ( preg_split( '/(\((?:[^()]|(?1))*\))(*SKIP)(*F)|,/', $list ) as $selector ) {
+			$selector = trim( $selector );
+			$own      = 'sections.css' === $name ? '/^(\.editor-styles-wrapper )?\.tn-/' : '/\.tn-|\.site-(header|footer)/';
+			$allowed  = array(
+				'base.css'  => '/^body(:not\(\.tq-chapter-lesson\):not\(\.tq-ws\))?$/',
+				'tutor.css' => '/^body(:not\(\.logged-in\)( \.tutor-wrap .+)?|\.(single|post-type-archive)-courses \.tutor-.+)$/',
+			);
+			if ( ! preg_match( $own, $selector ) && ! ( isset( $allowed[ $name ] ) && preg_match( $allowed[ $name ], $selector ) ) ) {
+				$bad[] = "$name: $selector";
+			}
+		}
+	}
+}
+T::check( 'CSS selectors use only our classes ' . implode( ' | ', $bad ), ! $bad );
 
 preg_match( '/^Version:\s*(\S+)/m', file_get_contents( TN_THEME . '/style.css' ), $v );
 preg_match( "/define\( 'TNT_VERSION', '([^']+)'/", file_get_contents( TN_THEME . '/functions.php' ), $c );

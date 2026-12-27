@@ -18,6 +18,8 @@ Menus and the logo belong to each theme, so they are not carried over. Set:
 - [ ] **Logo**: Appearance > Customize > Site Identity
 - [ ] **Main menu** and **Footer menu**: Appearance > Menus > Manage Locations
 - [ ] **Enroll button address**: Appearance > Customize > Header button. The button stays hidden until this is set.
+- [ ] **Contact and social pages**: Appearance > Customize > Tangnest
+- [ ] **Home page**: see "Make the Home page" in `HANDOFF.md`
 
 Without a logo the site name is shown. Without a menu nothing is shown in its place.
 

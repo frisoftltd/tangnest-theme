@@ -69,7 +69,7 @@ foreach ( $cases as $name => $response ) {
 $u = fresh( null );
 T::check( 'unfinished check is left alone', false === $u->inject_update( false ) && ! isset( $u->inject_update( new stdClass() )->response ) && ! T::$http );
 $t = fresh( answer( 'v0.2.0' ) )->inject_update( (object) array( 'checked' => array( 'other' => '1' ) ) );
-T::check( 'theme in another folder: no entry', ! isset( $t->response ) );
+T::check( 'check without this theme: no entry', ! isset( $t->response ) );
 
 /* Folder name */
 class FS {
@@ -163,4 +163,39 @@ $html   = $show( answer( 'v0.2.0' ), 'update' );
 T::check( 'page: versions, button, nonce, one message', strpos( $html, '0.1.0' ) && strpos( $html, '0.2.0' ) && strpos( $html, '<button' ) && strpos( $html, '_wpnonce' ) && 1 === substr_count( $html, 'class="notice' ) );
 T::check( 'page: release notes escaped', false === strpos( $html, '<script>' ) && strpos( $html, '&lt;script&gt;' ) );
 T::check( 'page: works when GitHub is down', false !== strpos( $show( status( 500 ), 'error' ), 'HTTP 500' ) );
+
+/* Any folder name */
+foreach ( array( 'tangnest-theme', 'tangnest-theme-0.1.1' ) as $folder ) {
+	T::$folder = $folder;
+	$list      = (object) array( 'checked' => array( $folder => '0.1.1', 'other' => '1.0' ), 'response' => array( 'other' => array( 'package' => 'x' ) ), 'no_update' => array() );
+	$t         = fresh( answer( 'v0.2.0' ) )->inject_update( $list );
+	T::check( "$folder: offered under its own folder, own zip, other theme untouched", array( 'other', $folder ) === array_keys( $t->response ) && $folder === $t->response[ $folder ]['theme'] && BASE . 'v0.2.0/tangnest-theme.zip' === $t->response[ $folder ]['package'] && array( 'package' => 'x' ) === $t->response['other'] );
+
+	$path = '/up/x/tangnest-theme/';
+	T::check( "$folder: folder kept during the update", "/up/x/$folder/" === $fix( $path, array( $path . 'style.css' => $css ), array( 'theme' => $folder ) ) );
+	T::check( "$folder: wrong package refused", is_wp_error( $fix( $path, array( $path . 'style.css' => "Text Domain: other\n" ), array( 'theme' => $folder ) ) ) );
+	T::check( "$folder: another theme being updated is not touched", $path === $fix( $path, array(), array( 'theme' => 'other' ) ) && ! $GLOBALS['wp_filesystem']->moves );
+	T::check( "$folder: cleared after its update, not after another theme", $after( $base + array( 'themes' => array( $folder ) ) ) && ! $after( $base + array( 'themes' => array( 'other' ) ) ) );
+	foreach ( array( true, false ) as $ok ) {
+		T::$org_ok = $ok;
+		T::check( "$folder: button offers the update, WordPress.org " . ( $ok ? 'answers' : 'does not answer' ), $ends( $click( answer( 'v9.0.0' ) ), 'tnt_checked=update' ) && array( $folder ) === array_keys( T::$transients['update_themes']->response ) );
+	}
+	T::$org_ok = true;
+}
+T::$folder = 'tangnest-theme-0.1.1';
+$t         = fresh( answer( 'v0.2.0' ) )->inject_update( (object) array( 'checked' => array( 'tangnest-theme' => '0.1.0' ) ) );
+T::check( 'a second copy that is not active is not touched', ! isset( $t->response ) );
+T::$folder = 'tangnest-theme';
+
+/* Line on Appearance > Themes */
+$line = function ( $screen, $can ) {
+	T::$screen = $screen;
+	T::$can    = $can;
+	ob_start();
+	( new ThemePage( fresh( null ) ) )->themes_screen_line();
+	return ob_get_clean();
+};
+$html = $line( 'themes', true );
+T::check( 'Themes screen: version and link to our page', strpos( $html, 'Tangnest theme 0.1.0.' ) && strpos( $html, 'themes.php?page=tangnest-theme' ) && strpos( $html, '>Check for Updates<' ) );
+T::check( 'Themes screen: nothing on other screens or without permission', '' === $line( 'plugins', true ) && '' === $line( 'themes', false ) );
 T::done();

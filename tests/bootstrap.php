@@ -52,6 +52,8 @@ final class T {
 	public static $flags      = array();
 	public static $status     = array();
 	public static $styles     = array();
+	public static $folder     = 'tangnest-theme';
+	public static $screen     = 'themes';
 	private static $failed    = 0;
 	private static $count     = 0;
 
@@ -112,7 +114,7 @@ function esc_attr_e( $text, $domain = '' ) {
 }
 function esc_url_raw( $url, $protocols = null ) {
 	$url = preg_replace( '|[^a-z0-9-~+_.?#=!&;,/:%@$\|*\'()\[\]\\x80-\\xff]|i', '', trim( $url ) );
-	return preg_match( '#^([a-z][a-z0-9+.-]*):#i', $url, $m ) && ! in_array( strtolower( $m[1] ), array( 'http', 'https' ), true ) ? '' : $url;
+	return preg_match( '#^([a-z][a-z0-9+.-]*):#i', $url, $m ) && ! in_array( strtolower( $m[1] ), array( 'http', 'https', 'mailto', 'tel' ), true ) ? '' : $url;
 }
 function esc_url( $url ) {
 	return str_replace( array( '&', "'" ), array( '&#038;', '&#039;' ), esc_url_raw( $url ) );
@@ -186,7 +188,7 @@ function wp_remote_retrieve_body( $response ) {
 function wp_update_themes() {
 	if ( T::$org_ok ) {
 		$value          = new stdClass();
-		$value->checked = array( 'tangnest-theme' => TNT_VERSION, 'other' => '1.0' );
+		$value->checked = array( T::$folder => TNT_VERSION, 'other' => '1.0' );
 		set_site_transient( 'update_themes', $value );
 	}
 }
@@ -214,7 +216,14 @@ function add_theme_page( ...$args ) {
 	return 'appearance_page_tangnest-theme';
 }
 
+function get_current_screen() {
+	return (object) array( 'id' => T::$screen );
+}
+
 /* Theme */
+function get_template() {
+	return T::$folder;
+}
 function get_template_directory() {
 	return TN_THEME;
 }
@@ -235,6 +244,18 @@ function wp_enqueue_style( $handle, $src = '', $deps = array(), $version = false
 }
 function wp_enqueue_script( $handle, $src = '', $deps = array(), $version = false, $footer = false ) {
 	T::$styles[ $handle ] = array( $src, $version );
+}
+function wp_register_style( ...$args ) {
+	wp_enqueue_style( ...$args );
+}
+function wp_register_script( ...$args ) {
+	wp_enqueue_script( ...$args );
+}
+function get_queried_object_id() {
+	return 7;
+}
+function get_post_field( $field, $id ) {
+	return '';
 }
 function wp_localize_script( ...$args ) {}
 function has_nav_menu( $location ) {

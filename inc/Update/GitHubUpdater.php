@@ -56,6 +56,16 @@ final class GitHubUpdater {
 		return $this->version;
 	}
 
+	/**
+	 * Real folder of this theme, also when a child theme is active. WordPress names themes by folder,
+	 * and it is not always tangnest-theme: GitHub's source-code zip adds the version.
+	 *
+	 * @return string
+	 */
+	private function folder() {
+		return get_template();
+	}
+
 	/* ------------------------------------------------------------------
 	 * Release data
 	 * ------------------------------------------------------------------ */
@@ -222,18 +232,19 @@ final class GitHubUpdater {
 	 * @return mixed
 	 */
 	public function inject_update( $transient ) {
-		// Not a finished check, or the theme is not in a folder named tangnest-theme.
-		if ( ! is_object( $transient ) || empty( $transient->checked ) || empty( $transient->checked[ self::SLUG ] ) ) {
+		$folder = $this->folder();
+		// Not a finished check, or it did not include this theme.
+		if ( ! is_object( $transient ) || empty( $transient->checked ) || empty( $transient->checked[ $folder ] ) ) {
 			return $transient;
 		}
 
 		// WordPress read this from style.css. Right after an update it is newer than TNT_VERSION.
-		$installed = (string) $transient->checked[ self::SLUG ];
+		$installed = (string) $transient->checked[ $folder ];
 		$release   = $this->get_release();
 		$is_newer  = is_array( $release ) && version_compare( $release['version'], $installed, '>' );
 
 		$item = array(
-			'theme'        => self::SLUG,
+			'theme'        => $folder,
 			'new_version'  => $is_newer ? $release['version'] : $installed,
 			'url'          => $this->details_url(),
 			'package'      => $is_newer ? $release['package'] : '',
@@ -245,9 +256,9 @@ final class GitHubUpdater {
 			if ( ! isset( $transient->$list ) || ! is_array( $transient->$list ) ) {
 				$transient->$list = array();
 			}
-			unset( $transient->{$list}[ self::SLUG ] );
+			unset( $transient->{$list}[ $folder ] );
 		}
-		$transient->{ $is_newer ? 'response' : 'no_update' }[ self::SLUG ] = $item;
+		$transient->{ $is_newer ? 'response' : 'no_update' }[ $folder ] = $item;
 
 		return $transient;
 	}
@@ -262,7 +273,8 @@ final class GitHubUpdater {
 	}
 
 	/**
-	 * Keeps the folder name tangnest-theme, for updates of this theme only.
+	 * Keeps the installed folder name, for updates of this theme only. The settings (logo, menus,
+	 * Customizer) belong to that name.
 	 *
 	 * @param string|\WP_Error $source        Unpacked source folder.
 	 * @param string           $remote_source Parent folder of $source.
@@ -273,7 +285,7 @@ final class GitHubUpdater {
 	public function fix_source_folder( $source, $remote_source, $upgrader, $hook_extra = array() ) {
 		global $wp_filesystem;
 
-		if ( is_wp_error( $source ) || ! is_array( $hook_extra ) || ! isset( $hook_extra['theme'] ) || self::SLUG !== $hook_extra['theme'] ) {
+		if ( is_wp_error( $source ) || ! is_array( $hook_extra ) || ! isset( $hook_extra['theme'] ) || $this->folder() !== $hook_extra['theme'] ) {
 			return $source;
 		}
 		if ( ! $wp_filesystem ) {
@@ -288,14 +300,14 @@ final class GitHubUpdater {
 			return new \WP_Error( 'tnt_bad_package', __( 'The update package does not contain the Tangnest theme.', 'tangnest-theme' ) );
 		}
 
-		$desired = untrailingslashit( $remote_source ) . '/' . self::SLUG;
+		$desired = untrailingslashit( $remote_source ) . '/' . $this->folder();
 		if ( $folder === $desired ) {
 			return $source;
 		}
 		if ( $wp_filesystem->move( $folder, $desired, true ) ) {
 			return trailingslashit( $desired );
 		}
-		return new \WP_Error( 'tnt_rename_failed', __( 'Could not rename the update folder to tangnest-theme.', 'tangnest-theme' ) );
+		return new \WP_Error( 'tnt_rename_failed', __( 'Could not rename the update folder to the folder of the installed theme.', 'tangnest-theme' ) );
 	}
 
 	/**
@@ -313,7 +325,7 @@ final class GitHubUpdater {
 		if ( isset( $options['theme'] ) ) {
 			$themes[] = $options['theme'];
 		}
-		if ( ! in_array( self::SLUG, $themes, true ) ) {
+		if ( ! in_array( $this->folder(), $themes, true ) ) {
 			return;
 		}
 
@@ -357,11 +369,12 @@ final class GitHubUpdater {
 		}
 
 		// WordPress.org did not answer, so WordPress saved no result: add our own entry.
+		$folder  = $this->folder();
 		$updates = get_site_transient( 'update_themes' );
-		if ( ! is_object( $updates ) || empty( $updates->response[ self::SLUG ] ) ) {
-			$updates                        = is_object( $updates ) ? $updates : new \stdClass();
-			$updates->checked               = isset( $updates->checked ) && is_array( $updates->checked ) ? $updates->checked : array();
-			$updates->checked[ self::SLUG ] = $this->version;
+		if ( ! is_object( $updates ) || empty( $updates->response[ $folder ] ) ) {
+			$updates                     = is_object( $updates ) ? $updates : new \stdClass();
+			$updates->checked            = isset( $updates->checked ) && is_array( $updates->checked ) ? $updates->checked : array();
+			$updates->checked[ $folder ] = $this->version;
 			set_site_transient( 'update_themes', $updates );
 		}
 		return 'update';

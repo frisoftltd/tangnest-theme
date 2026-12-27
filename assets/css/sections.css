@@ -1,0 +1,629 @@
+/*
+ * Sections of the Home page and later pages. Phone first.
+ * Every selector starts with one of our own tn- classes, so plugin pages never change.
+ */
+.tn-main--full {
+	padding: 0;
+	background: var(--tn-white);
+}
+
+.tn-main--full > .alignfull {
+	margin-block: 0;
+}
+
+.tn-section {
+	box-sizing: border-box;
+	padding: 54px var(--tn-space-20);
+	color: var(--tn-text);
+	font-size: 1rem;
+	line-height: 1.55;
+	overflow-wrap: break-word;
+}
+
+.tn-section *,
+.tn-section *::before,
+.tn-section *::after {
+	box-sizing: border-box;
+}
+
+.tn-section .tn-wrap {
+	max-width: var(--tn-wide-size);
+	margin-inline: auto;
+}
+
+.tn-section :where(p, h1, h2, h3, ul, figure, .wp-block-group, .wp-block-buttons) {
+	margin-block: 0;
+}
+
+.tn-section :where(h1, h2, h3) {
+	color: var(--tn-navy);
+	font-weight: 750;
+	line-height: 1.14;
+	letter-spacing: -0.035em;
+}
+
+.tn-section h2 {
+	margin-block: 10px 30px;
+	font-size: clamp(1.9375rem, 3.2vw, 2.75rem);
+}
+
+.tn-section h3 {
+	margin-block: 14px 10px;
+	font-size: 1.4375rem;
+}
+
+.tn-section a {
+	color: var(--tn-teal);
+	text-underline-offset: 4px;
+}
+
+.tn-section a:focus-visible,
+.tn-section button:focus-visible,
+.tn-section summary:focus-visible {
+	outline: 3px solid var(--tn-teal);
+	outline-offset: 4px;
+}
+
+.tn-section .tn-eyebrow {
+	color: var(--tn-teal);
+	font-weight: 750;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+/* Backgrounds */
+.tn-section--mist {
+	background: var(--tn-background);
+}
+
+.tn-section--navy {
+	background: var(--tn-navy);
+	color: var(--tn-light);
+}
+
+.tn-section--navy :where(h1, h2, h3) {
+	color: var(--tn-white);
+}
+
+.tn-section--navy .tn-eyebrow {
+	color: var(--tn-turquoise);
+}
+
+.tn-section--navy a:focus-visible,
+.tn-section--navy button:focus-visible {
+	outline-color: var(--tn-yellow);
+}
+
+.tn-section--joined {
+	padding-top: 0;
+}
+
+.tn-section--closing {
+	text-align: center;
+}
+
+/* Buttons */
+.tn-section .wp-block-buttons {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-top: 26px;
+}
+
+.tn-section--closing .wp-block-buttons {
+	justify-content: center;
+	margin-top: 0;
+}
+
+.tn-section .tn-button {
+	flex: 1 1 100%;
+}
+
+.tn-section .tn-button .wp-block-button__link {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 20px;
+	border: 1px solid transparent;
+	border-radius: 10px;
+	font: inherit;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.tn-section .tn-button--main .wp-block-button__link {
+	background: var(--tn-turquoise);
+	color: var(--tn-navy);
+}
+
+.tn-section .tn-button--main .wp-block-button__link:hover {
+	background: var(--tn-turquoise-hover);
+}
+
+.tn-section .tn-button--gold .wp-block-button__link {
+	background: var(--tn-yellow);
+	box-shadow: 0 4px var(--tn-yellow-edge);
+	color: var(--tn-navy);
+}
+
+.tn-section .tn-button--gold .wp-block-button__link:hover {
+	background: var(--tn-yellow-hover);
+}
+
+.tn-section .tn-button--outline .wp-block-button__link {
+	border-color: currentColor;
+	background: none;
+	color: var(--tn-teal);
+}
+
+.tn-section--navy .tn-button--outline .wp-block-button__link {
+	color: var(--tn-white);
+}
+
+.tn-section .tn-button--outline .wp-block-button__link:hover {
+	text-decoration: underline;
+}
+
+/* Hero: text, then the picture. From 760px the picture is on the right, behind a fade. */
+.tn-hero {
+	position: relative;
+	padding: 36px 0 0;
+}
+
+.tn-hero .tn-hero__text {
+	padding-inline: var(--tn-space-20);
+}
+
+.tn-section.tn-hero h1 {
+	margin-block: 0 18px;
+	font-size: clamp(2.1875rem, 4.15vw, 4.0625rem);
+	line-height: 1.09;
+	text-wrap: balance;
+}
+
+.tn-hero h1 em {
+	color: var(--tn-turquoise);
+	font-style: normal;
+}
+
+.tn-hero p {
+	max-width: 43ch;
+	font-size: 1.125rem;
+}
+
+.tn-hero .tn-hero__picture {
+	position: relative;
+	margin-top: 14px;
+	aspect-ratio: 1.65;
+}
+
+.tn-hero .tn-hero__picture img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 43%;
+}
+
+.tn-hero .tn-hero__picture::after {
+	position: absolute;
+	inset: -1px 0 0;
+	background: linear-gradient(var(--tn-navy), transparent 23%);
+	content: "";
+}
+
+/* Grids */
+.tn-section .tn-grid {
+	display: grid;
+	gap: 20px;
+}
+
+/* Facts */
+.tn-section--facts {
+	padding-block: 24px;
+	border-bottom: 1px solid var(--tn-line);
+}
+
+.tn-section .tn-fact {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	min-height: 50px;
+	padding-left: 64px;
+}
+
+.tn-fact strong {
+	color: var(--tn-navy);
+	font-size: 1.1875rem;
+	line-height: 1.3;
+}
+
+.tn-section .tn-fact::before,
+.tn-section .tn-fact::after {
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: 50px;
+	height: 50px;
+	border-radius: 14px;
+	background: var(--tn-background);
+	content: "";
+	transform: translateY(-50%);
+}
+
+.tn-section .tn-fact::after,
+.tn-section .tn-skill::after {
+	background: var(--tn-teal);
+	-webkit-mask: var(--tn-icon) center / 28px no-repeat;
+	mask: var(--tn-icon) center / 28px no-repeat;
+}
+
+.tn-fact--age { --tn-icon: url(../images/icons/age.svg); }
+.tn-fact--programs { --tn-icon: url(../images/icons/programs.svg); }
+.tn-fact--price { --tn-icon: url(../images/icons/price.svg); }
+.tn-fact--show { --tn-icon: url(../images/icons/show.svg); }
+
+/* Program cards. A third card finds its own place. */
+.tn-section .tn-grid--programs {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+}
+
+.tn-section .tn-card-program {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	padding: 0 20px 24px;
+	border: 1px solid var(--tn-line);
+	border-radius: 18px;
+	background: var(--tn-white);
+}
+
+.tn-section .tn-card-program__picture {
+	margin: 0 -20px 18px;
+}
+
+.tn-card-program__picture img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+
+.tn-section .tn-mode {
+	color: var(--tn-teal);
+	font-weight: 700;
+}
+
+.tn-card-program h3 a {
+	display: block;
+	padding-block: 9px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.tn-section .tn-card-program h3 {
+	margin-block: 0 4px;
+}
+
+.tn-card-program h3 a:hover {
+	text-decoration: underline;
+}
+
+.tn-section .tn-card-program > p + p {
+	margin-top: 12px;
+}
+
+.tn-section .tn-card-program > .tn-price {
+	margin-top: auto;
+	padding-top: 16px;
+}
+
+.tn-price strong {
+	color: var(--tn-navy);
+	font-size: 1.4375rem;
+}
+
+.tn-section .tn-card-program .wp-block-buttons {
+	margin-top: 16px;
+}
+
+.tn-section .tn-note {
+	margin-top: 24px;
+	color: var(--tn-navy);
+	font-weight: 600;
+}
+
+/* Numbered steps */
+.tn-section .tn-number {
+	display: grid;
+	place-items: center;
+	width: 50px;
+	height: 50px;
+	border-radius: 14px;
+	background: var(--tn-background);
+	color: var(--tn-teal);
+	font-size: 1.25rem;
+	font-weight: 750;
+}
+
+.tn-section--navy .tn-step {
+	padding-top: 8px;
+	border-top: 2px solid var(--tn-turquoise);
+}
+
+.tn-section--navy .tn-number {
+	display: block;
+	width: auto;
+	height: auto;
+	background: none;
+	color: var(--tn-yellow);
+}
+
+/* Robot challenge. Without JavaScript the answers are shown as a list, without buttons. */
+.tn-section .tn-challenge {
+	display: grid;
+	gap: 26px;
+	padding: 24px;
+	border: 1px solid var(--tn-muted);
+	border-radius: 18px;
+}
+
+.tn-section .tn-challenge .tn-button {
+	flex: 1 1 0;
+}
+
+.tn-section .tn-challenge .tn-button .wp-block-button__link {
+	padding-inline: 6px;
+	white-space: nowrap;
+}
+
+.tn-challenge__track {
+	position: relative;
+	height: 72px;
+	margin: 0 27px 18px;
+	border-bottom: 3px dashed var(--tn-line);
+}
+
+.tn-challenge__flag,
+.tn-challenge__robot {
+	position: absolute;
+	bottom: 0;
+}
+
+.tn-challenge__robot {
+	left: 0;
+	transform: translateX(-50%);
+	transition: left 0.65s ease;
+}
+
+.tn-challenge__track .tn-fill-white { fill: var(--tn-white); }
+.tn-challenge__track .tn-fill-navy { fill: var(--tn-navy); }
+.tn-challenge__track .tn-fill-turquoise { fill: var(--tn-turquoise); }
+.tn-challenge__track .tn-fill-yellow { fill: var(--tn-yellow); }
+
+.tn-challenge .tn-challenge__message {
+	min-height: 52px;
+	color: var(--tn-white);
+}
+
+.tn-challenge.is-ready .tn-challenge__answers,
+.tn-challenge:not(.is-ready) .tn-challenge__buttons {
+	display: none;
+}
+
+/* The editor always shows both, so that they can be changed. */
+.editor-styles-wrapper .tn-challenge .tn-challenge__buttons {
+	display: flex;
+}
+
+/* Thinking skills */
+.tn-section .tn-skill {
+	position: relative;
+	padding-top: 92px;
+	text-align: center;
+}
+
+.tn-section .tn-skill h3 {
+	font-size: 1.25rem;
+}
+
+.tn-section .tn-skill::before,
+.tn-section .tn-skill::after {
+	position: absolute;
+	top: 0;
+	left: 50%;
+	width: 78px;
+	height: 86px;
+	content: "";
+	transform: translateX(-50%);
+}
+
+.tn-section .tn-skill::before {
+	background: linear-gradient(var(--tn-teal), var(--tn-navy));
+	clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
+.tn-section .tn-skill::after {
+	background: var(--tn-yellow);
+	-webkit-mask-size: 40px;
+	mask-size: 40px;
+}
+
+.tn-skill--planner { --tn-icon: url(../images/icons/planner.svg); }
+.tn-skill--algorithm { --tn-icon: url(../images/icons/algorithm.svg); }
+.tn-skill--evidence { --tn-icon: url(../images/icons/evidence.svg); }
+.tn-skill--solver { --tn-icon: url(../images/icons/solver.svg); }
+.tn-skill--reflect { --tn-icon: url(../images/icons/reflect.svg); }
+
+/* Link to all courses */
+.tn-section--line {
+	padding-block: 24px;
+	background: var(--tn-background);
+}
+
+.tn-more a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	font-size: 1.125rem;
+	font-weight: 700;
+}
+
+/* Questions */
+.tn-section .tn-question {
+	margin: 0;
+	padding: 10px 0;
+	border-top: 1px solid var(--tn-line);
+}
+
+.tn-question summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	min-height: 44px;
+	color: var(--tn-navy);
+	font-size: 1.125rem;
+	font-weight: 650;
+	cursor: pointer;
+	list-style: none;
+}
+
+.tn-question summary::-webkit-details-marker {
+	display: none;
+}
+
+.tn-question summary:hover {
+	text-decoration: underline;
+	text-underline-offset: 5px;
+}
+
+.tn-question summary::after {
+	flex: none;
+	color: var(--tn-teal);
+	font-size: 1.5rem;
+	line-height: 1;
+	content: "+";
+}
+
+.tn-question[open] summary::after {
+	content: "\2212";
+}
+
+.tn-section .tn-question p {
+	max-width: 75ch;
+	padding: 8px 0 6px;
+}
+
+@media (min-width: 521px) {
+	.tn-section .tn-button {
+		flex: 0 1 auto;
+	}
+}
+
+@media (min-width: 720px) {
+	.tn-section .tn-grid--facts,
+	.tn-section .tn-grid--four,
+	.tn-section .tn-grid--five {
+		grid-template-columns: repeat(2, 1fr);
+	}
+
+	.tn-section .tn-grid--three {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	.tn-section .tn-challenge {
+		grid-template-columns: 1fr 1fr;
+		align-items: center;
+	}
+}
+
+@media (min-width: 760px) {
+	.tn-hero {
+		padding: 55px var(--tn-space-20) 65px;
+	}
+
+	.tn-hero .tn-wrap {
+		position: relative;
+		z-index: 1;
+	}
+
+	.tn-hero .tn-hero__text {
+		width: 50%;
+		padding: 0;
+	}
+
+	.tn-hero .tn-hero__picture {
+		position: absolute;
+		inset: 0 0 0 auto;
+		width: 57%;
+		height: 100%;
+		margin: 0;
+		aspect-ratio: auto;
+	}
+
+	.tn-hero .tn-hero__picture::after {
+		inset: 0 0 0 -1px;
+		background: linear-gradient(90deg, var(--tn-navy) 6%, transparent 28%);
+	}
+
+	.tn-section .tn-card-program {
+		padding-inline: 28px;
+	}
+
+	.tn-section .tn-card-program__picture {
+		margin-inline: -28px;
+	}
+}
+
+@media (min-width: 760px) and (max-width: 1080px) {
+	.tn-hero .tn-hero__text {
+		width: 45%;
+	}
+
+	.tn-hero .tn-hero__picture img {
+		object-position: 46% center;
+	}
+}
+
+@media (min-width: 1024px) {
+	.tn-section {
+		padding-block: 72px;
+	}
+
+	.tn-section--joined {
+		padding-top: 0;
+	}
+
+	.tn-section--facts {
+		padding-block: 30px;
+	}
+
+	.tn-section--line {
+		padding-block: 24px;
+	}
+
+	.tn-hero {
+		padding-block: 55px 65px;
+	}
+
+	.tn-section .tn-grid--facts,
+	.tn-section .tn-grid--four {
+		grid-template-columns: repeat(4, 1fr);
+	}
+
+	.tn-section .tn-grid--five {
+		grid-template-columns: repeat(5, 1fr);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tn-challenge__robot {
+		transition: none;
+	}
+}

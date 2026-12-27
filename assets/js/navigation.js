@@ -26,6 +26,13 @@
 			setMenu( toggle.getAttribute( 'aria-expanded' ) !== 'true' );
 		} );
 
+		// A link to a part of the same page does not load a new page, so close the menu here.
+		panel.addEventListener( 'click', function ( event ) {
+			if ( event.target.closest( 'a' ) ) {
+				setMenu( false );
+			}
+		} );
+
 		// The panel is always visible on wide screens: forget the phone state there.
 		window.matchMedia( '(min-width: 1024px)' ).addEventListener( 'change', function () {
 			setMenu( false );

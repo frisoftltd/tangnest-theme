@@ -55,9 +55,7 @@ $html     = show( 'page' );
 T::check( 'menus, logo and Enroll shown', 2 === substr_count( $html, '<nav' ) && 2 === substr_count( $html, 'custom-logo-link' ) && strpos( $html, '>Enroll Now<' ) );
 T::check( 'Menu button has aria-expanded and controls the panel', strpos( $html, 'aria-expanded="false" aria-controls="tn-panel"' ) && strpos( $html, 'id="tn-panel"' ) );
 
-ob_start();
-require TN_THEME . '/patterns/call-to-action.php';
-$pattern = ob_get_clean();
-T::check( 'pattern: every block is closed', preg_match_all( '/<!-- wp:/', $pattern ) === preg_match_all( '/<!-- \/wp:/', $pattern ) );
+$html = show( 'page-templates/full-width' );
+T::check( 'full width template: name, one main, no title', strpos( file_get_contents( TN_THEME . '/page-templates/full-width.php' ), 'Template Name: Tangnest: full width, no title' ) && 1 === substr_count( $html, '<main' ) && false === strpos( $html, '<h1' ) && strpos( $html, 'Some content.' ) );
 T::check( 'no tutor/ folder', ! is_dir( TN_THEME . '/tutor' ) );
 T::done();

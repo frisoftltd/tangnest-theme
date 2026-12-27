@@ -16,7 +16,6 @@ body:not(.logged-in) {
 }
 
 body:not(.logged-in) .tutor-wrap :where(button, input, select, textarea),
-body:not(.logged-in).tutor-screen-frontend :where(button, input, select, textarea),
 body.single-courses .tutor-page-wrap :where(button, input, select, textarea) {
 	font-family: inherit;
 }

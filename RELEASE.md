@@ -29,7 +29,7 @@ Sites read the latest **full** release of `frisoftltd/tangnest-theme` and use on
 | Problem | Cause | Fix |
 |---|---|---|
 | No update offered | The release is a draft or pre-release, has no `tangnest-theme.zip`, or its version is not higher. | Publish a full release, wait for the workflow, then Check for Updates. "Last problem" on the theme page gives the reason. |
-| No update offered, no error | The theme is not active, or its folder is not named `tangnest-theme`. | Activate it, or install the release zip again. |
+| No update offered, no error | The theme is not active, or it is 0.1.x in a folder not named `tangnest-theme`. | Activate it. For 0.1.x in another folder, install 0.2.0 or later once by zip. |
 | Workflow fails on the version check | The tag, `style.css` and `TNT_VERSION` differ. | Correct the files, push, then delete the release and its tag and publish again. |
 | Same update offered again | The new zip still has the old `Version:` in `style.css`, or the files could not be replaced. | Compare the version on the server with the release. Release a corrected, higher version, or check file permissions. |
 | Theme appears twice | GitHub's "Source code" zip was uploaded, so there is a second folder such as `tangnest-theme-main`. | Activate the copy in `tangnest-theme`, then delete the other one. |
@@ -41,5 +41,6 @@ Problems are written to the PHP error log, starting with `[Tangnest Theme]`.
 
 | Version | Date | Notes |
 |---|---|---|
+| 0.2.0 | 2026-12-27 | Navy header and footer, contact and social fields, Home page patterns, full-width template. The updater works from any theme folder. |
 | 0.1.1 | 2026-12-27 | Inter font included, two colour slugs renamed, space around Tutor pages, footer fixes. First update test. |
 | 0.1.0 | 2026-12-27 | Structure, header, footer, colours and updater. Commit 369af25. |

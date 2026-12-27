@@ -28,6 +28,7 @@ final class ThemePage {
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		add_action( 'admin_post_' . self::CHECK_ACTION, array( $this, 'handle_check' ) );
+		add_action( 'admin_notices', array( $this, 'themes_screen_line' ) );
 	}
 
 	public function menu() {
@@ -36,6 +37,19 @@ final class ThemePage {
 		if ( $hook ) {
 			add_action( 'load-' . $hook, array( $this, 'maybe_details' ) );
 		}
+	}
+
+	/**
+	 * One line on Appearance > Themes, so that the update page is easy to find.
+	 */
+	public function themes_screen_line() {
+		$screen = get_current_screen();
+		if ( ! $screen || 'themes' !== $screen->id || ! current_user_can( 'update_themes' ) || ! current_user_can( 'edit_theme_options' ) ) {
+			return;
+		}
+		/* translators: %s: version. */
+		echo '<div class="notice notice-info"><p>' . esc_html( sprintf( __( 'Tangnest theme %s.', 'tangnest-theme' ), $this->updater->installed_version() ) )
+			. ' <a href="' . esc_url( admin_url( 'themes.php?page=' . GitHubUpdater::PAGE_SLUG ) ) . '">' . esc_html__( 'Check for Updates', 'tangnest-theme' ) . '</a></p></div>';
 	}
 
 	public function handle_check() {
