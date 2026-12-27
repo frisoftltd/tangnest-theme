@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'TNT_VERSION', '0.1.0' ); // Keep equal to Version in style.css.
+define( 'TNT_VERSION', '0.1.1' ); // Keep equal to Version in style.css.
 define( 'TNT_GITHUB_REPO', 'frisoftltd/tangnest-theme' );
 define( 'TNT_DIR', get_template_directory() );
 define( 'TNT_URI', get_template_directory_uri() );

@@ -11,10 +11,10 @@
 				{ "slug": "turquoise", "name": "Turquoise", "color": "#06d5d9" },
 				{ "slug": "teal", "name": "Teal", "color": "#0b6f7c" },
 				{ "slug": "yellow", "name": "Yellow", "color": "#ffd166" },
-				{ "slug": "text", "name": "Text", "color": "#20364f" },
+				{ "slug": "ink", "name": "Text", "color": "#20364f" },
 				{ "slug": "muted", "name": "Muted", "color": "#52677d" },
 				{ "slug": "line", "name": "Line", "color": "#d5e4eb" },
-				{ "slug": "background", "name": "Background", "color": "#eef6fb" },
+				{ "slug": "mist", "name": "Background", "color": "#eef6fb" },
 				{ "slug": "white", "name": "White", "color": "#ffffff" }
 			]
 		},
@@ -25,7 +25,16 @@
 				{
 					"slug": "body",
 					"name": "Inter",
-					"fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
+					"fontFamily": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Inter",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"src": [ "file:./assets/fonts/inter-latin-wght-normal.woff2" ]
+						}
+					]
 				}
 			],
 			"fontSizes": [

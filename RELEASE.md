@@ -41,4 +41,5 @@ Problems are written to the PHP error log, starting with `[Tangnest Theme]`.
 
 | Version | Date | Notes |
 |---|---|---|
-| 0.1.0 | Not released | Structure, header, footer, colours and updater. |
+| 0.1.1 | 2026-12-27 | Inter font included, two colour slugs renamed, space around Tutor pages, footer fixes. First update test. |
+| 0.1.0 | 2026-12-27 | Structure, header, footer, colours and updater. Commit 369af25. |

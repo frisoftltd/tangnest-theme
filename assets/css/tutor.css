@@ -1,4 +1,22 @@
 /*
- * Outside look of Tutor's course list and course pages. Almost empty in 0.1.0.
+ * Outside look of Tutor's course list and course pages.
  * Never style the learner dashboard or pages with body.tq-chapter-lesson or body.tq-ws.
  */
+
+/* Space between the header, the course list or course page, and the footer. */
+body.post-type-archive-courses .tutor-wrap.tutor-courses-wrap,
+body.single-courses .tutor-wrap.tutor-page-wrap {
+	padding-block: var(--tn-space-40) var(--tn-space-50);
+}
+
+/* Tutor's Kids mode uses Nunito. Visitors get our font; signed-in learners keep Nunito. */
+body:not(.logged-in) {
+	--tutor-font-family-heading: var(--tn-font-body);
+	--tutor-font-family-body: var(--tn-font-body);
+}
+
+body:not(.logged-in) .tutor-wrap :where(button, input, select, textarea),
+body:not(.logged-in).tutor-screen-frontend :where(button, input, select, textarea),
+body.single-courses .tutor-page-wrap :where(button, input, select, textarea) {
+	font-family: inherit;
+}

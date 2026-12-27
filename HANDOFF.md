@@ -1,6 +1,6 @@
 # Handoff
 
-State: 0.1.0 is built and tested locally. It is not released and not yet tested on staging.
+State: 0.1.0 was released on 2026-12-27, commit 369af25. 0.1.1 follows it and is the first real update test.
 
 ## Who controls what
 
@@ -23,6 +23,11 @@ We do not add Elementor support or a workaround, because Elementor will be remov
   sticky header could end up behind it.
 - The open phone menu stays in the page flow. Tutor counts a fixed or absolute row in the header as sticky.
 - Colours and the font are only in `theme.json` and `tokens.css`. A test checks that they agree.
+- Never name a palette slug `text`, `background`, `link` or `border`: WordPress uses the same class names
+  itself. In `theme.json` those two colours are `ink` and `mist`; the variables stay `--tn-text` and
+  `--tn-background`.
+- Inter is in `assets/fonts/` (Latin letters only, SIL Open Font License, `OFL.txt`). WordPress loads it from
+  `theme.json`. Nothing comes from Google through this theme.
 - `theme.json` has no `styles`, because those would also change plugin pages.
 - Tutor returns the current page's address when it has no dashboard page. `inc/Links.php` checks first.
 - No comments: there is no `comments.php`.
@@ -39,6 +44,5 @@ They run only for signed-in users.
 
 ## Next
 
-1. Test the zip on staging, then release 0.1.0.
-2. Release 0.1.1 to test a real update.
-3. Home page design. The font and colours may change then. The Inter font file is not included yet.
+1. Update staging from 0.1.0 to 0.1.1 with Check for Updates.
+2. 0.2.0: header, footer and Home page.

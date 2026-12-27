@@ -5,6 +5,7 @@
 	font-family: var(--tn-font-body);
 	font-size: 1rem;
 	line-height: 1.5;
+	box-shadow: 0 50vh 0 50vh var(--tn-navy); /* Short pages: navy down to the bottom of the window. */
 }
 
 .site-footer .tn-footer {
@@ -23,12 +24,8 @@
 	max-width: 100%;
 }
 
-/* A white plate, because the logo may be dark. */
 .site-footer .custom-logo-link {
 	display: inline-block;
-	padding: var(--tn-space-10);
-	border-radius: 10px;
-	background: var(--tn-white);
 }
 
 .site-footer .custom-logo {

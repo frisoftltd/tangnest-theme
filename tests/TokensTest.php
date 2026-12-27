@@ -12,9 +12,12 @@ $expected = array(
 	'content-size' => $s['layout']['contentSize'],
 	'wide-size'    => $s['layout']['wideSize'],
 );
+$names = array( 'ink' => 'text', 'mist' => 'background' ); // Palette slug => name in tokens.css.
 foreach ( $s['color']['palette'] as $c ) {
-	$expected[ $c['slug'] ] = $c['color'];
+	$expected[ $names[ $c['slug'] ] ?? $c['slug'] ] = $c['color'];
 }
+$slugs = array_column( $s['color']['palette'], 'slug' );
+T::check( 'no palette slug is text, background, link or border', $slugs && ! array_intersect( $slugs, array( 'text', 'background', 'link', 'border' ) ) );
 foreach ( $s['typography']['fontFamilies'] as $f ) {
 	$expected[ 'font-' . $f['slug'] ] = $f['fontFamily'];
 }
@@ -40,7 +43,7 @@ foreach ( $files as $file ) {
 		continue;
 	}
 	$text = file_get_contents( $file->getPathname() );
-	if ( preg_match( '/#[0-9a-f]{3,8}\b(?![\w-])|\brgba?\(|\bhsla?\(|font-family:(?!\s*var)/i', $text ) ) {
+	if ( preg_match( '/#[0-9a-f]{3,8}\b(?![\w-])|\brgba?\(|\bhsla?\(|font-family:(?!\s*(?:var|inherit))/i', $text ) ) {
 		$bad[] = $path;
 	}
 	if ( preg_match( '/fonts\.(googleapis|gstatic)/', $text ) ) {
